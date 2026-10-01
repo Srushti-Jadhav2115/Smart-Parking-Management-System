@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Car Entry Animation</title>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <div class="car"></div>
+  <div class="success-text">Vehicle Successfully Parked ✅</div>
+
+  <script src="static/js/script.js"></script>
+  <script>
+    startAnimation();
+
+    // After 5 seconds, go back to dashboard
+    setTimeout(() => {
+      window.location.href = "../index.html";
+    }, 5000);
+  </script>
+</body>
+</html>

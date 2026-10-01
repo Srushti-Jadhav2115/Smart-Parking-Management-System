@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vehicle Exit</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+
+    body, html {
+      height:100%;
+      background: linear-gradient(135deg, #e9f5ff, #ffffff);
+      color:#333;
+      overflow-x:hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top:0; left:0;
+      width:200%; height:200%;
+      background: url('https://www.transparenttextures.com/patterns/cubes.png');
+      opacity:0.12;
+      animation: moveBg 20s linear infinite;
+      z-index:-1;
+    }
+
+    @keyframes moveBg { from { transform: translate(0,0); } to { transform: translate(-200px,-200px); } }
+
+    .container { display:flex; min-height:100vh; flex-direction:row; }
+
+    /* Sidebar */
+    nav.sidebar {
+      width:250px;
+      background: linear-gradient(180deg,#002855 0%,#004080 100%);
+      border-right:1px solid #002244;
+      box-shadow:2px 0 25px rgba(0,0,0,0.2);
+      display:flex; flex-direction:column;
+      padding:30px 20px;
+      backdrop-filter:blur(10px);
+      position:relative; overflow:hidden;
+    }
+
+    nav.sidebar::after {
+      content:"";
+      position:absolute; top:0; left:-100%;
+      width:200%; height:100%;
+      background:linear-gradient(120deg, rgba(255,255,255,0.1) 0%, rgba(0,150,255,0.15) 50%, transparent 100%);
+      animation:sidebarGlow 8s linear infinite;
+      pointer-events:none;
+    }
+
+    @keyframes sidebarGlow { from{transform:translateX(-50%);} to{transform:translateX(50%);} }
+
+    nav.sidebar h2 { color:#fff; margin-bottom:40px; text-align:center; font-weight:700; font-size:1.9rem; letter-spacing:1px; }
+    nav.sidebar h2::after {
+      content:""; display:block; margin:10px auto 0; width:50px; height:3px; background:linear-gradient(90deg,#00b3ff,#0077ff); border-radius:10px;
+    }
+
+    nav.sidebar a {
+      color:#b8d0f0; text-decoration:none; padding:14px 18px; border-radius:12px;
+      margin-bottom:10px; font-size:1.05rem; display:flex; align-items:center; gap:12px; transition:all 0.3s ease; position:relative; overflow:hidden;
+    }
+    nav.sidebar a svg { width:22px; height:22px; fill:currentColor; transition: transform 0.3s ease; }
+    nav.sidebar a:hover, nav.sidebar a.active {
+      background:linear-gradient(90deg,#004d99,#0073e6);
+      color:#fff; transform:translateX(5px);
+      box-shadow:0 3px 15px rgba(0,123,255,0.3);
+    }
+    nav.sidebar a:hover svg { transform: rotate(10deg) scale(1.1); }
+    nav.sidebar a.active::before {
+      content:""; position:absolute; left:0; top:0; width:6px; height:100%; background:#00b3ff; border-radius:0 5px 5px 0;
+    }
+
+    /* Main content */
+    main.content {
+      flex:1;
+      background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkEJyFdx0V1Zjyn37P_T5Gbb-ZuWPRWs4AHQ&s') no-repeat center center/cover;
+      position: relative;
+      display:flex; flex-direction:column;
+    }
+    main.content::before {
+      content:""; position:absolute; top:0; left:0; width:100%; height:100%;
+      background:rgba(255,255,255,0.65); backdrop-filter:blur(4px); z-index:0;
+    }
+
+    .topbar {
+      width: 100%;
+      background: linear-gradient(90deg, #002855, #004d99);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 50, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(100, 170, 255, 0.6);
+    }
+
+    .topbar img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 0 12px rgba(0, 123, 255, 0.4);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #00b3ff, #0077ff);
+      box-shadow: 0 0 10px rgba(0, 183, 255, 0.6);
+    }
+
+
+    /* Form */
+    .form-wrapper {
+      flex:1; display:flex; justify-content:center; align-items:center; position:relative; z-index:1; padding:50px 0;
+    }
+
+    form.exit-form {
+      background: rgba(255,255,255,0.9);
+      padding:50px 60px; max-width:700px; border-radius:18px;
+      box-shadow:0 6px 25px rgba(0,0,0,0.15);
+      display:flex; flex-direction:column; gap:25px;
+      transition:all 0.3s ease; backdrop-filter:blur(12px);
+    }
+    form.exit-form:hover {
+      transform:translateY(-5px);
+      box-shadow:0 8px 35px rgba(0,0,100,0.3);
+    }
+
+    form.exit-form label { font-weight:600; color:#002855; font-size:1.1rem; }
+    form.exit-form input {
+      padding:14px 16px; border-radius:10px; border:1.8px solid #ccd8e3;
+      font-size:1rem; transition:all 0.3s ease; background:#f9fbff;
+    }
+    form.exit-form input:focus { outline:none; border-color:#004d99; box-shadow:0 0 10px rgba(0,77,153,0.25); }
+
+    form.exit-form button {
+      padding:16px; background:linear-gradient(90deg,#002855,#004d99); border:none; border-radius:12px;
+      color:white; font-weight:600; font-size:1.15rem; cursor:pointer; transition:all 0.3s ease;
+      letter-spacing:0.5px; box-shadow:0 4px 15px rgba(0,0,80,0.25);
+    }
+    form.exit-form button:hover {
+      background:linear-gradient(90deg,#004080,#0066cc);
+      transform:translateY(-3px); box-shadow:0 6px 20px rgba(0,100,255,0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="sidebar">
+      <h2>ParkSys</h2>
+      <a href="index.html" title="Dashboard">
+        <svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm10 8h8v-6h-8v6zm0-8h8V3h-8v10zm-10 8h8v-6H3v6z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="parking-lot.html" title="Parking Layout">
+        <svg viewBox="0 0 24 24"><path d="M6 2v20h12V2H6zm10 18H8v-4h8v4z"/></svg>
+        <span>About Us</span>
+      </a>
+      <a href="entry.html" title="Vehicle Entry">
+        <svg viewBox="0 0 24 24"><path d="M3 12h2v8H3v-8zm4 0h14v2H7v-2z"/></svg>
+        <span>Vehicle Entry</span>
+      </a>
+      <a href="exit.html" class="active" title="Vehicle Exit">
+        <svg viewBox="0 0 24 24"><path d="M16 2v4h-2V4h-4v2h-2V2h8zM3 13h18v6H3v-6z"/></svg>
+        <span>Vehicle Exit</span>
+      </a>
+      <a href="reports.php" title="Reports">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zM4 10h10v2H4zM4 14h16v2H4z"/></svg>
+        <span>Reports</span>
+      </a>
+    </nav>
+
+    <main class="content">
+      <div class="topbar">
+        <h1>Vehicle Exit</h1>
+        <img src="https://media.istockphoto.com/id/1083622428/vector/car-parking-icon.jpg?s=612x612&w=0&k=20&c=Z6VydNYDHrBq6gujhSuC6eIaCXQn_eMHNBFf8Co0ul4=" alt="Parking Logo">
+      </div>
+
+      <div class="form-wrapper">
+        <form class="exit-form" id="exitForm" action="exit.php" method="POST">
+          <label for="licensePlateExit">License Plate Number</label>
+          <input type="text" id="licensePlateExit" name="licensePlateExit" placeholder="Enter license plate number" required />
+
+          <label for="exitTime">Exit Time</label>
+          <input type="datetime-local" id="exitTime" name="exitTime" required />
+
+          <button type="submit">Register Exit</button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

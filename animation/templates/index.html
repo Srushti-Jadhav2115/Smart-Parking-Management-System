@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking Animation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="parking-area">
+        <div class="gate">ENTRY</div>
+        <img id="car" src="{{ url_for('static', filename='images/car.png') }}" alt="Car">
+        <div class="parking-slot"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='ParkingSystem\animation\static\js\script.js') }}"></script>
+</body>
+</html>

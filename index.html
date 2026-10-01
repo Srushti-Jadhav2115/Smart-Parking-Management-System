@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking Management</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      background: linear-gradient(135deg, #e9f5ff, #ffffff);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      background: url('https://www.transparenttextures.com/patterns/cubes.png');
+      opacity: 0.12;
+      animation: moveBg 20s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes moveBg {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-200px, -200px); }
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: row;
+    }
+
+    /* === Sidebar === */
+    nav.sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, #002855 0%, #004080 100%);
+      border-right: 1px solid #002244;
+      box-shadow: 2px 0 25px rgba(0, 0, 0, 0.2);
+      display: flex;
+      flex-direction: column;
+      padding: 30px 20px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav.sidebar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 200%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(255,255,255,0.1) 0%, rgba(0,150,255,0.15) 50%, transparent 100%);
+      animation: sidebarGlow 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sidebarGlow {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(50%); }
+    }
+
+    nav.sidebar h2 {
+      color: #ffffff;
+      margin-bottom: 40px;
+      text-align: center;
+      letter-spacing: 1px;
+      font-weight: 700;
+      font-size: 1.9rem;
+      position: relative;
+    }
+
+    nav.sidebar h2::after {
+      content: "";
+      display: block;
+      margin: 10px auto 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, #00b3ff, #0077ff);
+      border-radius: 10px;
+    }
+
+    nav.sidebar a {
+      color: #b8d0f0;
+      text-decoration: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav.sidebar a svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+      transition: transform 0.3s ease;
+    }
+
+    nav.sidebar a:hover,
+    nav.sidebar a.active {
+      background: linear-gradient(90deg, #004d99, #0073e6);
+      color: #ffffff;
+      transform: translateX(5px);
+      box-shadow: 0 3px 15px rgba(0, 123, 255, 0.3);
+    }
+
+    nav.sidebar a:hover svg {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    nav.sidebar a.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 6px;
+      height: 100%;
+      background: #00b3ff;
+      border-radius: 0 5px 5px 0;
+    }
+
+    /* === Top Bar === */
+    .topbar {
+      width: 100%;
+      background: linear-gradient(90deg, #002855, #004d99);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      box-shadow: 0 4px 15px rgba(0, 0, 50, 0.3);
+      position: relative;
+      z-index: 2;
+    }
+
+    .topbar h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(100, 170, 255, 0.6);
+    }
+
+    .topbar img {
+      width: 60px;
+      height: 60px;
+      border-radius: 10px;
+      object-fit: contain;
+      box-shadow: 0 0 12px rgba(0, 123, 255, 0.4);
+    }
+
+    .topbar::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #00b3ff, #0077ff);
+      box-shadow: 0 0 10px rgba(0, 183, 255, 0.6);
+    }
+
+    /* === Main Content === */
+    main.content {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 80px 60px;
+      min-height: 75vh;
+      position: relative;
+      background: linear-gradient(145deg, #ffffff 30%, #d8eeff 90%);
+      perspective: 1000px;
+    }
+
+    .hero-text {
+      max-width: 50%;
+    }
+
+    .headline {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #002855;
+      margin-bottom: 15px;
+    }
+
+    .subheadline {
+      font-size: 1.2rem;
+      color: #004080;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .cta-btn {
+      padding: 14px 36px;
+      background: linear-gradient(90deg, #004d99, #008cff);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 120, 255, 0.5);
+      transition: all 0.35s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      background: linear-gradient(90deg, #0066cc, #00aaff);
+    }
+
+    /* === 3D CAR === */
+    .luxury-car {
+      width: 480px;
+      filter: drop-shadow(0 0 25px rgba(0, 150, 255, 0.6));
+      transform: rotateY(0deg) rotateX(0deg) scale(1);
+      transition: transform 0.2s ease-out;
+      transform-style: preserve-3d;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 100px 20px;
+      flex-wrap: wrap;
+      background: linear-gradient(180deg, #eaf6ff, #ffffff);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 50px 40px;
+      border-radius: 22px;
+      text-align: center;
+      width: 360px;
+      border-top: 5px solid #0099ff;
+      box-shadow: 0 0 25px rgba(0, 120, 255, 0.15);
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 35px rgba(0, 150, 255, 0.3);
+      border-top: 5px solid #00ccff;
+    }
+
+    footer {
+      background: linear-gradient(90deg, #002855, #004080);
+      color: #dfe6e9;
+      text-align: center;
+      padding: 20px;
+      border-top: 2px solid rgba(0, 200, 255, 0.4);
+    }
+
+    footer p {
+      text-shadow: 0 0 10px rgba(0, 150, 255, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <h2>ParkSys</h2>
+      <a href="index.html" class="active"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm10 8h8v-6h-8v6zm0-8h8V3h-8v10zm-10 8h8v-6H3v6z"/></svg><span>Home</span></a>
+      <a href="parking-lot.html"><svg viewBox="0 0 24 24"><path d="M6 2v20h12V2H6zm10 18H8v-4h8v4z"/></svg><span>About Us</span></a>
+      <a href="entry.html"><svg viewBox="0 0 24 24"><path d="M3 12h2v8H3v-8zm4 0h14v2H7v-2z"/></svg><span>Vehicle Entry</span></a>
+      <a href="exit.html"><svg viewBox="0 0 24 24"><path d="M16 2v4h-2V4h-4v2h-2V2h8zM3 13h18v6H3v-6z"/></svg><span>Vehicle Exit</span></a>
+      <a href="reports.php"><svg viewBox="0 0 24 24"><path d="M4 6h16v2H4zM4 10h10v2H4zM4 14h16v2H4z"/></svg><span>Reports</span></a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <div class="topbar">
+        <h1>Smart Parking</h1>
+        <img src="https://media.istockphoto.com/id/1083622428/vector/car-parking-icon.jpg?s=612x612&w=0&k=20&c=Z6VydNYDHrBq6gujhSuC6eIaCXQn_eMHNBFf8Co0ul4=" alt="Parking Logo">
+      </div>
+
+      <section class="hero">
+        <div class="hero-text">
+          <h1 class="headline">Welcome to Smart Parking</h1>
+          <p class="subheadline">Efficient, secure, and automated parking management for modern spaces.</p>
+          <button class="cta-btn" onclick="window.location.href='entry.html'">Get Started</button>
+        </div>
+        <img src="data:image/jpeg;base64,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" alt="Luxury Car" class="luxury-car" id="car3d">
+      </section>
+
+      <section class="features">
+        <div class="card">
+          <h2>Real-time Slot Tracking</h2>
+          <p>Monitor available spaces and manage your parking lot with precision.</p>
+        </div>
+        <div class="card">
+          <h2>Secure Entry & Exit</h2>
+          <p>Automated authentication ensures a safe and smooth parking experience.</p>
+        </div>
+        <div class="card">
+          <h2>Smart Reports</h2>
+          <p>Analyze vehicle flow, occupancy, and performance data in real time.</p>
+        </div>
+      </section>
+
+      <footer>
+        <p>© 2025 Smart Parking Management. All rights reserved.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // === 3D Car Movement Effect ===
+    const car = document.getElementById("car3d");
+    const hero = document.querySelector(".hero");
+
+    hero.addEventListener("mousemove", (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rotateY = ((x / rect.width) - 0.5) * 20;  // rotate max 20°
+      const rotateX = ((y / rect.height) - 0.5) * -20;
+
+      car.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(1.05)`;
+    });
+
+    hero.addEventListener("mouseleave", () => {
+      car.style.transform = "rotateY(0deg) rotateX(0deg) scale(1)";
+    });
+  </script>
+</body>
+</html>
