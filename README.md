@@ -194,7 +194,7 @@ The application can be extended with the following improvements:
   
 ## 9. Project Presentation
 
-[View Smart Parking Management System Presentation (PDF)](YOUR-PDF-FILENAME.pdf)
+[View Smart Parking Management System Presentation (PDF)](ParkSysBDiv.pdf)
 
 ## 10. Project Information
 
