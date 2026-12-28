@@ -191,8 +191,12 @@ The application can be extended with the following improvements:
 - Parking-related notifications.
 - Advanced parking reports and analytics.
 - Cloud-based application deployment.
+  
+## 9. Project Presentation
 
-## 9. Project Information
+[View Smart Parking Management System Presentation (PDF)](YOUR-PDF-FILENAME.pdf)
+
+## 10. Project Information
 
 | Attribute | Details |
 |---|---|
