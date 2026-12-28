@@ -1,416 +1,207 @@
-\# 🚗 Smart Parking Management System
+# Smart Parking Management System
 
+A web-based **Smart Parking Management System** developed using PHP, MySQL, HTML, CSS, and JavaScript, with an additional Python-based animation application. The project provides a centralized interface for user authentication, vehicle entry and exit management, parking-lot viewing, and parking reports.
 
+## 1. Overview
 
-A web-based \*\*Parking Management System\*\* developed using \*\*PHP, HTML, CSS, JavaScript, and MySQL\*\* to simplify parking operations through digital vehicle entry, exit, parking-slot management, user authentication, and reporting.
+The Smart Parking Management System is developed to simplify basic parking operations through a web-based application.
 
+The main application uses PHP for server-side processing and MySQL for database connectivity. It provides separate interfaces for user registration, login, vehicle entry, vehicle exit, parking-lot viewing, and report access.
 
+The project also includes a separate Python application in the `animation/` directory. This module contains HTML templates and static resources used for visual parking animations and operates independently of the main PHP application.
 
-\## 📌 About the Project
+## 2. Features
 
+**User Authentication**
+- User registration and login functionality.
+- Database connectivity for authentication-related operations.
 
+**Vehicle Entry and Exit**
+- Separate interfaces for recording vehicle entry and exit.
+- PHP-based processing of vehicle-related information.
+- Maintenance of parking entry and exit records.
 
-The Smart Parking Management System provides a centralized web interface for managing parking activities.
+**Parking-Lot Interface**
+- Dedicated parking-lot viewing page.
+- Centralized access to parking-related application pages.
 
+**Parking Reports**
+- Dedicated reporting interface.
+- Access to stored parking-related information.
 
+**Animation Module**
+- Independent Python application.
+- HTML templates for animation-related pages.
+- CSS, JavaScript, and image resources for visual presentation.
 
-Instead of maintaining parking records manually, the system allows users/admins to manage vehicle movements and parking information digitally.
+## 3. Technology Stack
 
+| Technology | Application |
+|---|---|
+| HTML5 | Web page structure |
+| CSS3 | Interface styling and layout |
+| JavaScript | Client-side functionality |
+| PHP | Server-side processing |
+| MySQL | Database connectivity and storage |
+| Python | Separate animation application |
+| XAMPP | Local development environment |
 
+## 4. Project Structure
 
-\## ✨ Features
-
-
-
-\* 🔐 \*\*User Authentication\*\*
-
-
-
-&#x20; \* User login
-
-&#x20; \* User registration
-
-&#x20; \* Secure session-based access
-
-
-
-\* 🚘 \*\*Vehicle Entry Management\*\*
-
-
-
-&#x20; \* Record vehicle entry
-
-&#x20; \* Store vehicle-related information
-
-&#x20; \* Manage parking entry records
-
-
-
-\* 🚪 \*\*Vehicle Exit Management\*\*
-
-
-
-&#x20; \* Record vehicle exit
-
-&#x20; \* Update parking status
-
-&#x20; \* Manage completed parking transactions
-
-
-
-\* 🅿️ \*\*Parking Slot Management\*\*
-
-
-
-&#x20; \* View available parking spaces
-
-&#x20; \* Manage parking-slot information
-
-&#x20; \* Track parking occupancy
-
-
-
-\* 📊 \*\*Parking Reports\*\*
-
-
-
-&#x20; \* View parking records
-
-&#x20; \* Monitor entry and exit information
-
-&#x20; \* Generate useful parking-related reports
-
-
-
-\* 🗄️ \*\*Database Integration\*\*
-
-
-
-&#x20; \* MySQL database
-
-&#x20; \* PHP-based database connectivity
-
-&#x20; \* Centralized storage of parking information
-
-
-
-\## 🛠️ Technology Stack
-
-
-
-| Technology | Purpose                       |
-
-| ---------- | ----------------------------- |
-
-| HTML5      | Web page structure            |
-
-| CSS3       | Styling and layout            |
-
-| JavaScript | Client-side interactions      |
-
-| PHP        | Backend/server-side logic     |
-
-| MySQL      | Database management           |
-
-| XAMPP      | Local development environment |
-
-
-
-\## 📂 Project Structure
-
-
+The repository contains the following application components:
 
 ```text
-
-Smart-Parking-Management-System/
-
-│
-
-├── animation/
-
-├── db\_connect.php
-
-├── entry.html
-
-├── entry.php
-
-├── exit.html
-
-├── exit.php
-
-├── index.html
-
-├── Login.html
-
-├── login.php
-
-├── parking-lot.html
-
-├── reports.php
-
-├── sign\_up.php
-
-└── README.md
-
+ParkingSystem/
+└── ParkingSystem/
+    ├── animation/
+    │   ├── app.py
+    │   ├── static/
+    │   │   ├── css/
+    │   │   │   └── style.css
+    │   │   ├── images/
+    │   │   │   └── car.jpg
+    │   │   └── js/
+    │   │       └── script.js
+    │   └── templates/
+    │       ├── animation.html
+    │       └── index.html
+    │
+    ├── db_connect.php
+    ├── entry.html
+    ├── entry.php
+    ├── exit.html
+    ├── exit.php
+    ├── index.html
+    ├── Login.html
+    ├── login.php
+    ├── parking-lot.html
+    ├── reports.php
+    ├── sign_up.php
+    ├── .gitignore
+    └── README.md
 ```
 
+## 5. Application Workflow
 
+The project consists of two independently executed components.
 
-\## ⚙️ Installation \& Setup
+### Main Parking Management Application
 
+1. **Authentication:** Users access the application through the registration and login interfaces.
+2. **Vehicle Entry:** Vehicle information is submitted through the entry interface and handled by the corresponding PHP script.
+3. **Parking-Lot View:** Users can access the parking-lot interface to view parking-related information.
+4. **Vehicle Exit:** Vehicle departure information is submitted through the exit interface and processed by PHP.
+5. **Reports:** Parking-related records can be accessed through the reporting page.
 
+### Python Animation Application
 
-\### 1. Install XAMPP
+The animation module is located in the `animation/` directory and is executed separately using `app.py`. It uses HTML templates and static resources to present the animation interface.
 
+## 6. Installation and Configuration
 
+### Prerequisites
 
-Install \[XAMPP](https://www.apachefriends.org/) and start:
+Ensure that the following software is available:
 
+- PHP
+- Apache Web Server
+- MySQL
+- Python 3
+- Git
+- Modern web browser
 
+[XAMPP](https://www.apachefriends.org/) can be used to provide the local Apache, PHP, and MySQL environment.
 
-\* Apache
+### 6.1 Clone the Repository
 
-\* MySQL
-
-
-
-\### 2. Clone the Repository
-
-
-
-Open Command Prompt or Git Bash:
-
-
+Clone the repository using Git:
 
 ```bash
-
-git clone https://github.com/YOUR\_USERNAME/Smart-Parking-Management-System.git
-
+git clone <YOUR_REPO_URL>
 ```
 
-
-
-Move into the project:
-
-
+Navigate to the project directory:
 
 ```bash
-
-cd Smart-Parking-Management-System
-
+cd ParkingSystem/ParkingSystem
 ```
 
+### 6.2 Configure the PHP Environment
 
+1. Copy the project directory into the XAMPP `htdocs` folder.
+2. Open the XAMPP Control Panel.
+3. Start the Apache and MySQL services.
 
-\### 3. Place the Project in XAMPP
+### 6.3 Configure the Database
 
+1. Open phpMyAdmin at `http://localhost/phpmyadmin`.
+2. Create the MySQL database required by the application.
+3. Create the necessary database tables according to the queries used in the PHP source files.
+4. Configure the database connection in `db_connect.php`.
 
+**Database Note:** The provided project archive does not include a separate SQL export file. The database schema must be configured based on the existing application source code.
 
-Copy the project folder into:
+### 6.4 Launch the Web Application
 
-
+Open the following address in a browser:
 
 ```text
-
-C:\\xampp\\htdocs\\
-
+http://localhost/ParkingSystem/ParkingSystem/
 ```
 
-
-
-The final location should be:
-
-
+The login interface can also be accessed directly:
 
 ```text
-
-C:\\xampp\\htdocs\\Smart-Parking-Management-System
-
+http://localhost/ParkingSystem/ParkingSystem/Login.html
 ```
 
+### 6.5 Launch the Animation Application
 
+Navigate to the animation directory:
 
-\### 4. Configure MySQL
-
-
-
-Open:
-
-
-
-```text
-
-http://localhost/phpmyadmin
-
+```bash
+cd animation
 ```
 
+Execute the Python application:
 
-
-Create the required database and import the project's SQL database file if provided.
-
-
-
-\### 5. Configure Database Connection
-
-
-
-Open:
-
-
-
-```text
-
-db\_connect.php
-
+```bash
+python app.py
 ```
 
-
-
-Update the database configuration according to your local MySQL setup.
-
-
-
-Example:
-
-
-
-```php
-
-$servername = "localhost";
-
-$username = "root";
-
-$password = "";
-
-$dbname = "your\_database\_name";
-
-```
-
-
-
-\### 6. Run the Project
-
-
-
-Open your browser and visit:
-
-
-
-```text
-
-http://localhost/Smart-Parking-Management-System/
-
-```
-
-
-
-\## 🔄 System Workflow
-
-
-
-```text
-
-User
-
-&#x20; │
-
-&#x20; ▼
-
-Login / Sign Up
-
-&#x20; │
-
-&#x20; ▼
-
-Parking Management
-
-&#x20; │
-
-&#x20; ├──► Vehicle Entry
-
-&#x20; │
-
-&#x20; ├──► Parking Slot Management
-
-&#x20; │
-
-&#x20; ├──► Vehicle Exit
-
-&#x20; │
-
-&#x20; └──► Parking Reports
-
-&#x20;         │
-
-&#x20;         ▼
-
-&#x20;      MySQL Database
-
-```
-
-
-
-\## 🎯 Project Objectives
-
-
-
-\* Digitize parking management operations
-
-\* Reduce dependency on manual parking records
-
-\* Maintain centralized parking information
-
-\* Simplify vehicle entry and exit management
-
-\* Improve visibility of parking-slot availability
-
-\* Provide an organized reporting mechanism
-
-
-
-\## 🔮 Future Enhancements
-
-
-
-The system can be extended with:
-
-
-
-\* 📱 Responsive mobile interface
-
-\* 📷 Automatic number-plate recognition
-
-\* 💳 Online parking payments
-
-\* 📍 Real-time parking availability
-
-\* 🔔 Parking notifications
-
-\* 📈 Advanced analytics and dashboards
-
-\* ☁️ Cloud deployment
-
-\* 🎫 QR-based parking tickets
-
-
-
-\## 👨‍💻 Project
-
-
-
-\*\*Smart Parking Management System\*\*
-
-
-
-Developed as an academic web development project using PHP, MySQL, HTML, CSS, and JavaScript.
-
-
-
-\---
-
-
-
-⭐ If you find this project useful, consider giving the repository a star!
-
-
-
+Refer to the imports and configuration in `app.py` to identify any required Python packages and the application URL.
+
+## 7. Project Considerations
+
+- The main parking management application and the Python animation module operate independently.
+- The PHP application requires a correctly configured MySQL database.
+- The database schema is not supplied as a separate SQL export in the provided archive.
+- Python dependencies must be installed according to the requirements of `animation/app.py`.
+- Database credentials and sensitive configuration information should not be committed to the repository.
+
+## 8. Future Enhancements
+
+The application can be extended with the following improvements:
+
+- Real-time synchronization of parking-slot information.
+- Automatic Number Plate Recognition (ANPR).
+- Online parking payment integration.
+- QR-based parking tickets.
+- Improved mobile-responsive interface.
+- Parking-related notifications.
+- Advanced parking reports and analytics.
+- Cloud-based application deployment.
+
+## 9. Project Information
+
+| Attribute | Details |
+|---|---|
+| Project | Smart Parking Management System |
+| Category | Web Application |
+| Frontend | HTML, CSS, JavaScript |
+| Backend | PHP |
+| Database | MySQL |
+| Additional Application | Python-Based Animation |
+| Development Environment | XAMPP |
+
+This project was developed as an academic web development project, demonstrating the integration of frontend technologies, PHP-based server-side processing, relational database connectivity, and a separate Python-based animation application.
